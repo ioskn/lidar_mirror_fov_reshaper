@@ -42,15 +42,17 @@ target_include_directories(${PROJECT_NAME} PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/${PROJECT_NAME}>
     $<INSTALL_INTERFACE:include>)
 
-ament_target_dependencies(${PROJECT_NAME}
-  ${dependencies}
-  ament_index_cpp
-  pcl_conversions
-  rclcpp
-  sensor_msgs
-  tf2
-  visualization_msgs
-)
+target_link_libraries(${PROJECT_NAME}
+  rclcpp::rclcpp
+  ${sensor_msgs_TARGETS}
+  ${visualization_msgs_TARGETS}
+  ${pcl_ros_TARGETS}
+  tf2_ros::tf2_ros
+  tf2::tf2
+  laser_geometry::laser_geometry
+  ${lidar_mirror_fov_reshaper_transformation_TARGETS}
+  ament_index_cpp::ament_index_cpp
+  pcl_conversions::pcl_conversions)
 target_link_libraries(${PROJECT_NAME} ${PYTHON_LIBRARIES} ${NLOPT_LIBRARIES})
 
 install(TARGETS ${PROJECT_NAME}
