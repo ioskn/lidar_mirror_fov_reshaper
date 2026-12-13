@@ -30,7 +30,14 @@ add_executable(${PROJECT_NAME} src/${PROJECT_NAME}.cpp)
 
 target_compile_features(${PROJECT_NAME} PUBLIC c_std_99 cxx_std_17)
 
-ament_target_dependencies(${PROJECT_NAME} ${dependencies})
+target_link_libraries(${PROJECT_NAME}
+  rclcpp::rclcpp
+  ${sensor_msgs_TARGETS}
+  tf2_ros::tf2_ros
+  ${pcl_ros_TARGETS}
+  pcl_conversions::pcl_conversions
+  laser_geometry::laser_geometry
+  ${lidar_mirror_fov_reshaper_transformation_TARGETS})
 
 target_include_directories(${PROJECT_NAME} PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/${PROJECT_NAME}>

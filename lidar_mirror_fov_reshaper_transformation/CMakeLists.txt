@@ -32,7 +32,11 @@ target_include_directories(${PROJECT_NAME} PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/${PROJECT_NAME}>
     $<INSTALL_INTERFACE:include>)
 
-ament_target_dependencies(${PROJECT_NAME} ${dependencies})
+target_link_libraries(${PROJECT_NAME}
+  ${pcl_ros_TARGETS}
+  pcl_conversions::pcl_conversions
+  ${sensor_msgs_TARGETS}
+  rclcpp::rclcpp)
 target_link_libraries(${PROJECT_NAME} ${PYTHON_LIBRARIES})
 
 ament_export_libraries(${PROJECT_NAME})
@@ -54,9 +58,11 @@ if(BUILD_TESTING)
     find_package(ament_cmake_gtest REQUIRED)
     ament_add_gtest(${PROJECT_NAME}_test test/${PROJECT_NAME}_test.cpp)
         
-    ament_target_dependencies(${PROJECT_NAME}_test
-        ${dependencies}
-    )
+    target_link_libraries(${PROJECT_NAME}_test
+      ${pcl_ros_TARGETS}
+      pcl_conversions::pcl_conversions
+      ${sensor_msgs_TARGETS}
+      rclcpp::rclcpp)
     target_link_libraries(${PROJECT_NAME}_test ${PYTHON_LIBRARIES} ${PROJECT_NAME})
 endif()
 
